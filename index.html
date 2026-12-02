@@ -1,13 +1,312 @@
+
+   
+
+
+
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>myrza pro</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Запись — Myrza Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f5f3ef;--ink:#1d211e;--muted:#777c76;--line:#e7e5df;--green:#263f32;--lime:#d6f36a;--white:#fff;--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.page{max-width:1120px;margin:auto;padding:26px 24px 60px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 26px}
+.brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:17px}
+.brand span{color:#8c9f61}
+.nav-note{color:var(--muted);font-size:13px}
+.hero{background:var(--green);border-radius:30px;padding:48px 52px;color:white;position:relative;overflow:hidden;min-height:228px}
+.hero:after{content:'M';position:absolute;right:60px;top:-88px;font:800 300px Manrope;color:#ffffff0b}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#c6d1c5}
+.hero h1{font:700 clamp(32px,5vw,53px)/1.05 Manrope;margin:16px 0 12px;max-width:540px}
+.hero p{color:#d4ddd5;margin:0;font-size:15px}
+.hero .badge{position:absolute;right:36px;bottom:30px;border:1px solid #ffffff38;border-radius:30px;padding:10px 14px;font-size:12px;color:#e7ece7}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.section{margin-bottom:26px}
+.section:last-child{margin-bottom:0}
+.section-head{display:flex;align-items:center;gap:11px;margin:0 0 16px}
+.num{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#edf1e8;color:var(--green);font-size:12px;font-weight:700}
+.section h2{font:700 16px Manrope;margin:0}
+.masters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.master{border:1px solid var(--line);background:#fff;border-radius:15px;padding:15px;display:flex;align-items:center;gap:12px;text-align:left;transition:.18s}
+.master:hover{border-color:#9da98a}
+.master.selected{border:1.5px solid var(--green);background:#f6f8f2;box-shadow:0 0 0 3px #263f3210}
+.avatar{width:43px;height:43px;border-radius:14px;background:#ebece8;display:grid;place-items:center;font-size:21px}
+.master-copy{flex:1}
+.master-name{font-weight:700;font-size:14px}
+.master-type{font-size:11px;color:var(--muted);margin-top:4px}
+.price{font-weight:700;font-size:14px;white-space:nowrap}
+.top-tag{background:#eef4d9;color:#596c24;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;display:inline-block;margin-left:5px}
+.days{display:flex;gap:9px;overflow:auto;padding-bottom:2px}
+.day{border:1px solid var(--line);background:#fff;border-radius:13px;min-width:68px;padding:11px 8px;text-align:center;color:var(--ink)}
+.day .dow{font-size:10px;color:var(--muted);text-transform:uppercase}
+.day .date{font-weight:700;font-size:15px;margin-top:4px}
+.day.selected{background:var(--green);border-color:var(--green);color:#fff}
+.day.selected .dow{color:#d0d9d2}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.time{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font-size:13px}
+.time:hover:not(:disabled){border-color:var(--green)}
+.time.selected{background:var(--green);border-color:var(--green);color:#fff}
+.time:disabled{background:#f3f3f1;color:#b9bbb6;text-decoration:line-through;cursor:not-allowed}
+.hint{font-size:11px;color:var(--muted);margin:10px 0 0}
+.summary{position:sticky;top:18px;height:max-content}
+.summary h2{font:700 19px Manrope;margin:0 0 20px}
+.summary-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.summary-row span:first-child{color:var(--muted)}
+.summary-row strong{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;padding:19px 0 17px;font-weight:700}
+.total strong{font:800 24px Manrope}
+.field-label{font-size:12px;font-weight:600;display:block;margin:4px 0 7px}
+.input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;outline:none}
+.input:focus{border-color:#617658}
+.submit{width:100%;border:0;border-radius:12px;background:var(--lime);color:#1c2611;padding:15px;font-weight:700;margin-top:13px;transition:.18s}
+.submit:hover{filter:brightness(.96);transform:translateY(-1px)}
+.fine{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.notice{display:none;padding:12px;border-radius:11px;background:#f2f6e8;font-size:12px;margin-top:12px;line-height:1.5}
+.notice.show{display:block}
+.notice a{color:var(--green);font-weight:700}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .summary{position:static;grid-row:1}
+  .hero{padding:34px 26px;min-height:205px}
+  .hero .badge{position:static;display:inline-block;margin-top:22px}
+  .hero:after{right:-30px}
+  .card{padding:21px}
+  .times{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:450px){
+  .page{padding:15px 13px 36px}
+  .masters{grid-template-columns:1fr}
+  .nav-note{font-size:11px}
+  .times{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="nav">
+    <div class="brand">Myrza<span>Pro</span> </div>
+    <div class="nav-note">Бишкек · Онлайн-запись</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Уход за собой без ожидания</div>
+    <h1>Запишись на удобное время</h1>
+    <p>Выбери мастера и время — мы подтвердим запись в WhatsApp.</p>
+    <div class="badge">✦ Чётко по времени</div>
+  </section>
+
+  <main class="layout">
+    <section class="card">
+      <div class="section">
+        <div class="section-head"><span class="num">1</span><h2>Выбери мастера</h2></div>
+        <div class="masters">
+          <button class="master" data-master="Обычный мастер" data-price="500">
+            <span class="avatar">✂</span>
+            <span class="master-copy">
+              <span class="master-name">Обычный мастер</span>
+              <span class="master-type">Стрижка · стандарт</span>
+            </span>
+            <span class="price">500 сом</span>
+          </button>
+          <button class="master selected" data-master="Топ-мастер" data-price="600">
+            <span class="avatar">✦</span>
+            <span class="master-copy">
+              <span class="master-name">Топ-мастер <span class="top-tag">Топ</span></span>
+              <span class="master-type">Топ-мастер</span>
+            </span>
+            <span class="price">600 сом</span>
+          </button>
+        </div>
+
+        <label class="field-label" for="masterName" style="margin-top:16px">Имя мастера</label>
+        <select class="input" id="masterName">
+          <option>Аслидин</option>
+          <option>Марлис</option>
+          <option>Абдулло</option>
+          <option>Ибраххим</option>
+          <option>Адилет</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="num">2</span><h2>Выбери день</h2></div>
+        <div class="days" id="days"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><span class="num">3</span><h2>Выбери время</h2></div>
+        <div class="times" id="times"></div>
+        <p class="hint">Зачёркнутое время уже занято. Запись открыта каждый день.</p>
+      </div>
+    </section>
+
+    <aside class="card summary">
+      <h2>Твоя запись</h2>
+      <div class="summary-row"><span>Мастер</span><strong id="sumMaster">Топ-мастер</strong></div>
+      <div class="summary-row"><span>День</span><strong id="sumDay">—</strong></div>
+      <div class="summary-row"><span>Время</span><strong id="sumTime">—</strong></div>
+      <div class="total"><span>К оплате</span><strong id="sumPrice">600 сом</strong></div>
+      <label class="field-label" for="phone">Твой WhatsApp номер</label>
+      <input class="input" id="phone" type="tel" placeholder="Например, +996 555 123 456">
+      <button class="submit" id="book">Записаться в WhatsApp&nbsp; ↗</button>
+      <div class="notice" id="notice"></div>
+      <p class="fine">Нажимая кнопку, ты откроешь WhatsApp с готовым сообщением для подтверждения записи.</p>
+    </aside>
+  </main>
+
+  <div class="foot">Myrza Pro· Бишкек</div>                                                                                
+</div>
+
+<script>
+// Замени на номер WhatsApp бизнеса: только цифры, начиная с кода страны.
+const BUSINESS_WHATSAPP = '500656398';
+
+const slots = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+const dayNames = ['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const shortNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+
+let chosenMaster = 'Топ-мастер';
+let chosenPrice = 600;
+let chosenName = 'Аслидин';
+let chosenDate = '';
+let chosenTime = '';
+
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dateLabel = d => `${d.getDate()} ${['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][d.getMonth()]}`;
+const occupied = () => JSON.parse(localStorage.getItem('marlis_bookings') || '{}');
+
+function drawDays() {
+  const box = document.getElementById('days');
+  box.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + i);
+    const k = dateKey(d);
+    const b = document.createElement('button');
+    b.className = 'day' + (chosenDate === k ? ' selected' : '');
+    b.innerHTML = `<div class="dow">${i===0?'Сегодня':i===1?'Завтра':shortNames[d.getDay()]}</div><div class="date">${dateLabel(d)}</div>`;
+    b.onclick = () => {
+      chosenDate = k;
+      chosenTime = '';
+      drawDays();
+      drawTimes();
+      updateSummary();
+    };
+    box.appendChild(b);
+  }
+  if (!chosenDate) {
+    const d = new Date();
+    chosenDate = dateKey(d);
+    drawDays();
+  }
+}
+
+function drawTimes() {
+  const box = document.getElementById('times');
+  box.innerHTML = '';
+  const taken = occupied();
+  slots.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'time' + (chosenTime === t ? ' selected' : '');
+    const busy = (taken[`${chosenDate}|${chosenName}`] || []).includes(t);
+    b.textContent = t;
+    b.disabled = busy;
+    b.title = busy ? 'Время занято' : '';
+    b.onclick = () => {
+      chosenTime = t;
+      drawTimes();
+      updateSummary();
+    };
+    box.appendChild(b);
+  });
+}
+
+function updateSummary() {
+  const d = new Date(chosenDate + 'T12:00:00');
+  document.getElementById('sumMaster').textContent = `${chosenName} · ${chosenMaster}`;
+  document.getElementById('sumDay').textContent = `${dayNames[d.getDay()]}, ${dateLabel(d)}`;
+  document.getElementById('sumTime').textContent = chosenTime || 'Не выбрано';
+  document.getElementById('sumPrice').textContent = `${chosenPrice} сом`;
+}
+
+document.querySelectorAll('.master').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.master').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    chosenMaster = b.dataset.master;
+    chosenPrice = Number(b.dataset.price);
+    chosenTime = '';
+    drawTimes();
+    updateSummary();
+  };
+});
+
+document.getElementById('masterName').onchange = e => {
+  chosenName = e.target.value;
+  chosenTime = '';
+  drawTimes();
+  updateSummary();
+};
+
+document.getElementById('book').onclick = () => {
+  const phone = document.getElementById('phone').value.trim();
+  const notice = document.getElementById('notice');
+
+  if (!chosenTime) {
+    notice.textContent = 'Сначала выбери время записи.';
+    notice.classList.add('show');
+    return;
+  }
+  if (!/^\+?[0-9 ()-]{9,18}$/.test(phone)) {
+    notice.textContent = 'Введи свой номер WhatsApp, чтобы мастер мог подтвердить запись.';
+    notice.classList.add('show');
+    return;
+  }
+
+  const d = new Date(chosenDate + 'T12:00:00');
+  const prettyDate = `${dateLabel(d)}, ${dayNames[d.getDay()]}`;
+  const all = occupied();
+  const key = `${chosenDate}|${chosenName}`;
+  all[key] = all[key] || [];
+
+  if (all[key].includes(chosenTime)) {
+    notice.textContent = 'Это время только что заняли. Выбери другое.';
+    notice.classList.add('show');
+    drawTimes();
+    return;
+  }
+
+  all[key].push(chosenTime);
+  localStorage.setItem('marlis_bookings', JSON.stringify(all));
+  drawTimes();
+
+  const message = `Здравствуйте! Запишите меня, пожалуйста.
+Мастер: ${chosenName}
+Категория: ${chosenMaster}
+Дата: ${prettyDate}
+Время: ${chosenTime}
+Стоимость: ${chosenPrice} сом
+Мой номер: ${phone}`;
+
+  const link = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  notice.innerHTML = `Время ${chosenTime} отмечено занятым на этом устройстве. <a href="${link}" target="_blank" rel="noopener">Открыть WhatsApp и отправить заявку →</a>`;
+  notice.classList.add('show');
+  window.open(link, '_blank', 'noopener');
+};
+
+drawDays();
+drawTimes();
+updateSummary();
+</script>
+</body>
 </html>
+
